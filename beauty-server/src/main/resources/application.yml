@@ -1,0 +1,76 @@
+#数据库链接
+spring:
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/beauty-restaurant
+    username: root
+    password: tigerw5858
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 10MB
+redis:
+  host: ${beauty.redis.host}
+  port: ${beauty.redis.port}
+  password: ${beauty.redis.password}
+  database: ${beauty.redis.database}
+
+#lambok
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+    #aliyun:
+    #alioss:
+    #endpoint: https://oss-cn-shanghai.aliyuncs.com
+    #bucketName: web-tigerw
+    #region: cn-shanghai
+
+#spring事务管理日志
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+
+beauty:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    adminSecretKey: jiali
+    # 设置jwt过期时间
+    adminTtl: 7200000
+    # 设置前端传递过来的令牌名称
+    adminTokenName: token
+    user-secret-key: jiali
+    user-ttl: 7200000
+    user-token-name: authentication
+  wechat:
+    appid: wx2808c423aaa0a059
+    secret: 2aa786a51ea2ac8e9c1ed91de028a626
+    mchid: ${sky.wechat.mchid}
+    mchSerialNo: ${sky.wechat.mchSerialNo}
+    privateKeyFilePath: ${sky.wechat.privateKeyFilePath}
+    apiV3Key: ${sky.wechat.apiV3Key}
+    weChatPayCertFilePath: ${sky.wechat.weChatPayCertFilePath}
+    notifyUrl: ${sky.wechat.notifyUrl}
+    refundNotifyUrl: ${sky.wechat.refundNotifyUrl}
+# application.yml
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tagsSorter: alpha
+    operationsSorter: alpha
+  api-docs:
+    path: /api-docs
+
+
+aliyun:
+  alioss:
+    endpoint: https://oss-cn-shanghai.aliyuncs.com
+    bucketName: restaurant-beauty
+    region: cn-shanghai
+
+

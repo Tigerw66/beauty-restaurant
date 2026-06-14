@@ -1,0 +1,17 @@
+beauty:
+  redis:
+    host: localhost
+    port: 6379
+    password: 123456
+    database: 10
+
+  wechat:
+    appid: wx2808c423aaa0a059
+    secret: 2aa786a51ea2ac8e9c1ed91de028a626
+    mchid: 1561414331
+    mchSerialNo: 4B3B3DC35414AD50B1B755BAF8DE9CC7CF407606
+    privateKeyFilePath: D:\pay\apiclient_key.pem
+    apiV3Key: CZBK51236435wxpay435434323FFDuv3
+    weChatPayCertFilePath: D:\pay\wechatpay_166D96F876F45C7D07CE98952A96EC980368ACFC.pem
+    notifyUrl: https://4d88409c.r3.cpolar.top/notify/paySuccess
+    refundNotifyUrl: https:https://4d88409c.r3.cpolar.top/notify/refundSuccess
